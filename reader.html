@@ -76,13 +76,15 @@ function render(md,bookURL){
     para.push(line);
   }
   flush();
-  if(!title||!chapters.length)throw new Error("找不到小說標題或章節");
+  if(!title)throw new Error("找不到小說標題");
   article.append(nodes);document.title=title+"｜短文小說館";
+  if(chapters.length){
   const toc=document.createElement("details"),summary=document.createElement("summary"),list=document.createElement("ul");
   summary.textContent="章節目錄（"+chapters.length+"章）";list.id="toc";toc.append(summary,list);
   for(const h of chapters){const li=document.createElement("li"),a=document.createElement("a"),option=document.createElement("option");a.href="#"+h.id;a.textContent=h.textContent;li.append(a);list.append(li);option.value=h.id;option.textContent=h.textContent;jump.append(option);}
   const first=chapters[0];article.insertBefore(toc,first.previousElementSibling?.tagName==="HR"?first.previousElementSibling:first);
   jump.disabled=false;jump.onchange=()=>{if(jump.value){document.getElementById(jump.value).scrollIntoView();history.replaceState(null,"","#"+jump.value);jump.value="";}};
+  }else{jump.hidden=true;}
   article.hidden=false;status.hidden=true;document.querySelector("#end").hidden=false;
   if(/^#chapter-\d+$/.test(location.hash)){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());}
 }
